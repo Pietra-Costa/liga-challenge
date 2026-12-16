@@ -1,0 +1,3 @@
+import type { InputHTMLAttributes } from 'react';
+export type DateInputProps=Omit<InputHTMLAttributes<HTMLInputElement>,'value'|'defaultValue'|'onChange'|'type'|'min'|'max'> & {id:string;name:string;label:string;value:string;onChange:(isoDate:string)=>void;min?:string;max?:string;error?:string;disabled?:boolean};
+export default function DateInput({id,name,label,value,onChange,min,max,error,disabled}:DateInputProps){return <label className="field" htmlFor={id}><span>{label}</span><input id={id} name={name} type="date" value={value} min={min} max={max} disabled={disabled} onChange={(event)=>onChange(event.target.value)} aria-invalid={Boolean(error)}/>{error&&<small className="form-error">{error}</small>}</label>;}
