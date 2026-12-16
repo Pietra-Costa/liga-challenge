@@ -1,0 +1,15 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+
+type Stage = 'novo_lead'|'cotacao'|'em_negociacao'|'venda'|'perdida';
+type Row = { id:string; stage:Stage; customers?:{name?:string;phone?:string}|null; vehicles?:{data?:{brand?:string;model?:string;plate?:string}}|null; quotes?:Array<{quote_number:string|null;status:string}>; updated_at:string };
+const columns: Array<{id:Stage;label:string}> = [{id:'novo_lead',label:'Novo lead'},{id:'cotacao',label:'Cotação'},{id:'em_negociacao',label:'Em negociação'},{id:'venda',label:'Venda'},{id:'perdida',label:'Perdida'}];
+export default function PipelineBoard() {
+  const [rows,setRows]=useState<Row[]>([]); const [loading,setLoading]=useState(true); const [saving,setSaving]=useState<string|null>(null); const [error,setError]=useState('');
+  const load=useCallback(async()=>{setLoading(true);try{const response=await fetch('/api/negotiations');const payload=await response.json();if(!response.ok)throw new Error(payload.error);setRows(payload);}catch(reason){setError(reason instanceof Error?reason.message:'Não foi possível carregar o funil.');}finally{setLoading(false);}},[]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- Load remote opportunities on mount.
+  useEffect(()=>{void load();},[load]);
+  async function move(id:string,stage:Stage){setSaving(id);setError('');try{const response=await fetch(`/api/negotiations/${id}/stage`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({stage})});const payload=await response.json();if(!response.ok)throw new Error(payload.error);setRows((current)=>current.map((row)=>row.id===id?{...row,stage:payload.stage}:row));}catch(reason){setError(reason instanceof Error?reason.message:'Não foi possível mover o cartão.');}finally{setSaving(null);}}
+  return <>{error&&<p className="notice notice-error" role="alert">{error}</p>}{loading?<p className="muted">Carregando o funil…</p>:<div className="pipeline-board">{columns.map((column)=><section className="pipeline-column" key={column.id}><header><h2>{column.label}</h2><span className="pill">{rows.filter((row)=>row.stage===column.id).length}</span></header><div className="pipeline-cards">{rows.filter((row)=>row.stage===column.id).map((row)=><article className="pipeline-card" key={row.id}><strong>{row.customers?.name}</strong><p>{row.vehicles?.data?.brand} {row.vehicles?.data?.model}</p><small>{row.customers?.phone}</small>{row.quotes?.[0]?.quote_number&&<p className="pipeline-quote">{row.quotes[0].quote_number}</p>}<label className="field"><span className="sr-only">Mover negociação de {row.customers?.name}</span><select value={row.stage} disabled={saving===row.id} onChange={(event)=>void move(row.id,event.target.value as Stage)}>{columns.map((item)=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label></article>)}</div></section>)}</div>}{!loading&&rows.length===0&&<div className="empty-panel"><h3>O funil está pronto para receber oportunidades</h3><p>Registre uma nova negociação para acompanhá-la aqui.</p><a className="button button-secondary" href="/negociacoes/nova">Criar negociação</a></div>}</>;
+}
