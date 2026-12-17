@@ -1,6 +1,18 @@
 # Zelo — Motor de cotações
 
+<p align="center">
+  <img src="public/brand/zelo-readme-banner.svg" alt="Zelo — proteção veicular com quem te move" width="100%">
+</p>
+
 Aplicação web para registrar negociações de proteção veicular, calcular valores pela tabela operacional, gerar cotações imutáveis e compartilhar propostas públicas.
+
+## Prévia do manual
+
+<p align="center">
+  <a href="docs/previews/manual-page-1.png"><img src="docs/previews/manual-page-1.png" alt="Capa do manual de cotação" width="30%"></a>
+  <a href="docs/previews/manual-page-2.png"><img src="docs/previews/manual-page-2.png" alt="Manual: criar e ajustar uma cotação" width="30%"></a>
+  <a href="docs/previews/manual-page-3.png"><img src="docs/previews/manual-page-3.png" alt="Manual: funil e administração" width="30%"></a>
+</p>
 
 ## Tecnologias
 
@@ -88,6 +100,7 @@ Foram integrados logotipos SVG, favicon, ícone de app, tokens de cor e pattern 
 ## Publicação
 
 Configure as variáveis no ambiente do hosting e no Supabase antes do deploy. Após deploy, importe o catálogo no banco de produção, crie usuários de teste pelos perfis e confira login, acesso anônimo à proposta, políticas RLS e FIPE. O repositório e o projeto de hosting ainda precisam de remote/contas próprios antes da publicação.
+
 # Teste manual
 
 O roteiro de login, páginas, componentes e casos numéricos está em [docs/TESTE-MANUAL.md](docs/TESTE-MANUAL.md). O sistema não oferece auto cadastro público: contas de teste são criadas pela administração e devem ter perfil ativo e base atribuída.

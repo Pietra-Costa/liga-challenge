@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-labelledby="title description">
+  <title id="title">Zelo — proteção veicular com quem te move</title>
+  <desc id="description">Ilustração de um carro seguindo uma estrada ao pôr do sol, em verde profundo e cobre.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B2A20"/>
+      <stop offset="1" stop-color="#153F31"/>
+    </linearGradient>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9A06A"/>
+      <stop offset="1" stop-color="#D17A43"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#315B49"/>
+      <stop offset="1" stop-color="#203E32"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="640" rx="32" fill="url(#background)"/>
+  <g fill="none" stroke="#BED0C3" stroke-width="2" opacity=".12">
+    <path d="M760 100c190-120 375-70 500 45s240 140 400 20"/>
+    <path d="M720 165c190-120 375-70 500 45s240 140 400 20"/>
+    <path d="M680 230c190-120 375-70 500 45s240 140 400 20"/>
+    <path d="M640 295c190-120 375-70 500 45s240 140 400 20"/>
+  </g>
+  <g transform="translate(1040 82)">
+    <circle cx="250" cy="170" r="115" fill="url(#sunset)" opacity=".96"/>
+    <path d="M-25 325 80 255l70 40 95-115 92 126 80-53 96 72Z" fill="#274A3B"/>
+    <path d="M-30 356c115-78 210-80 305-34s174 56 316-4 225-43 342 27v158H-30Z" fill="#1C392E"/>
+    <path d="M-15 568c178-108 292-159 422-168s234 41 369 0 252-109 446-113v353H-15Z" fill="url(#road)"/>
+    <path d="M362 640c39-104 71-165 109-220m82 220c-12-102-20-156-41-216m302 216c-70-107-115-165-181-222" fill="none" stroke="#E7D7B7" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+    <path d="M526 640c-2-45-5-81-11-113m1-64-4-26" fill="none" stroke="#FCFAF6" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+    <g transform="translate(290 358)">
+      <path d="m18 107 17-44c8-20 27-34 48-37l82-12c14-2 26 3 35 14l32 40 42 13c14 4 24 17 24 32v32H10v-20c0-8 2-14 8-18Z" fill="#FCFAF6"/>
+      <path d="m95 45 68-10c8-1 14 2 20 9l21 27H72l11-18c3-5 7-7 12-8Z" fill="#789789"/>
+      <path d="m199 54 18 17h-27V44c3 2 6 6 9 10Z" fill="#789789"/>
+      <path d="M11 118h282v21H11Z" fill="#D17A43"/>
+      <circle cx="76" cy="147" r="24" fill="#17231D"/>
+      <circle cx="76" cy="147" r="10" fill="#BED0C3"/>
+      <circle cx="244" cy="147" r="24" fill="#17231D"/>
+      <circle cx="244" cy="147" r="10" fill="#BED0C3"/>
+      <path d="M27 92h15m231 0h14" stroke="#D17A43" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g fill="#BED0C3" opacity=".72">
+      <circle cx="40" cy="155" r="4"/><circle cx="94" cy="115" r="3"/>
+      <circle cx="427" cy="94" r="4"/><circle cx="469" cy="196" r="3"/>
+    </g>
+  </g>
+  <g transform="translate(96 112)">
+    <g fill="#D17A43" transform="translate(0 6) scale(.56)">
+      <path d="M18 88C38 45 68 13 112 8c29-3 54 3 75 18-17 13-37 23-60 30-36 11-70 21-109 49-5-4-4-10 0-17Z"/>
+      <path d="M22 133c31-32 66-55 106-72 25-10 48-23 66-38 0 25-14 46-36 60-33 21-79 40-136 68-5-4-4-12 0-18Z"/>
+      <path d="M28 157c44-21 83-35 117-51 21-10 39-26 53-45-3 30-18 54-42 69-30 18-75 28-128 33-4-1-3-4 0-6Z"/>
+    </g>
+    <text x="142" y="98" fill="#FCFAF6" font-family="Manrope, 'DM Sans', Arial, sans-serif" font-size="94" font-weight="600" letter-spacing="-5">Zelo</text>
+    <text x="4" y="220" fill="#E9A06A" font-family="'DM Sans', Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3">PROTEÇÃO VEICULAR COM QUEM TE MOVE</text>
+    <text x="4" y="310" fill="#FCFAF6" font-family="Manrope, 'DM Sans', Arial, sans-serif" font-size="46" font-weight="600">Cotações mais claras.</text>
+    <text x="4" y="372" fill="#FCFAF6" font-family="Manrope, 'DM Sans', Arial, sans-serif" font-size="46" font-weight="600">Cuidado em movimento.</text>
+    <text x="6" y="430" fill="#BED0C3" font-family="'DM Sans', Arial, sans-serif" font-size="23">Negociações, planos e propostas em um só lugar.</text>
+  </g>
+</svg>
