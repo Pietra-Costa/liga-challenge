@@ -47,7 +47,7 @@ Este roteiro cobre o fluxo de acesso, as páginas do sistema, os controles reuti
 - FIPE: escolha um veículo retornado e confirme preenchimento de marca, modelo, ano e valor. Se a API falhar, preencha manualmente.
 - Use os casos P01 a P10 abaixo. Compare o status, regional, tabela, faixa, participação, planos, adicionais, cupom e adesão.
 - Alterar tipo, veículo, valor, UF ou base invalida a simulação anterior; botão de gerar não pode usar valores desatualizados.
-- Marque adicionais ou ajuste cupom/adesão: valores não devem ser emitidos até clicar em **Atualizar valores**.
+- Marque adicionais ou ajuste cupom/adesão: o sistema deve recalcular automaticamente e mostrar **Atualizando valores**; a emissão fica indisponível até os valores voltarem ao estado atualizado.
 - Gere uma cotação: deve mostrar número `ZL-AAAA-000001` (sequência crescente), link público e ações para copiar/abrir.
 - Clique em **Copiar**: o link é copiado e uma confirmação aparece. **Abrir proposta** abre a página pública sem exigir sessão.
 - Clique em gerar duas vezes rapidamente ou recarregue após uma repetição com a mesma chave: não deve duplicar a cotação.
@@ -63,6 +63,7 @@ Este roteiro cobre o fluxo de acesso, as páginas do sistema, os controles reuti
 
 - Encontre a negociação recém-criada e avance pelas etapas disponíveis: novo lead → cotação → em negociação → venda ou perdida.
 - Cada mudança deve salvar imediatamente e continuar após atualizar a página.
+- Use **Ver detalhes** em um card e confira cliente, veículo, cotação, valores, validade e o link para a proposta pública.
 - Vendedor só pode mudar as próprias negociações; admin pode acompanhar o conjunto permitido.
 - Teste os estados vazios e de carregamento.
 
