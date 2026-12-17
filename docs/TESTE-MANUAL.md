@@ -6,9 +6,8 @@ Este roteiro cobre o fluxo de acesso, as páginas do sistema, os controles reuti
 
 1. Confirme que `.env.local` contém a URL e a chave pública do Supabase e a chave secreta apenas no servidor. O arquivo deve continuar ignorado pelo Git.
 2. Inicie a aplicação com `npm run dev` e abra `http://localhost:3000`.
-3. Para o cadastro público, aplique a migration `supabase/migrations/202612170001_registration_requests.sql` no SQL Editor do projeto Supabase. Ela cria cada novo perfil com `role = seller`, `active = false` e `base_id = null`; a conta não ganha acesso até um administrador atribuir uma base e ativá-la.
-4. Em Supabase → Authentication → Settings, confirme que inscrições estão habilitadas e veja se a confirmação por e-mail está ligada. Em URL Configuration, permita o redirecionamento `http://localhost:3000/**` para o teste local. O texto final do cadastro depende da confirmação por e-mail.
-5. Prepare uma conta de administrador. Em Authentication → Users, crie um usuário e copie seu UUID. No SQL Editor, associe o perfil:
+3. Prepare uma conta de administrador ativa e uma conta de vendedor ativa com base atribuída. Use as duas contas de teste provisionadas para este projeto ou crie-as pelo painel administrativo.
+4. Se precisar provisionar manualmente um administrador, em Authentication → Users crie o usuário e copie seu UUID. No SQL Editor, associe o perfil:
 
    ```sql
    insert into public.profiles (id, name, role, base_id, active)
@@ -17,43 +16,31 @@ Este roteiro cobre o fluxo de acesso, as páginas do sistema, os controles reuti
    set name = excluded.name, role = 'admin', base_id = null, active = true;
    ```
 
-6. Use dados fictícios de clientes e veículos. Não use dados reais de clientes durante os testes.
+5. Use dados fictícios de clientes e veículos. Não use dados reais de clientes durante os testes.
 
 ## Fluxos por página
 
 ### 1. Login - `/login`
 
-- Sem sessão, abra a rota: a tela deve mostrar e-mail, senha, botão **Entrar** e link para solicitar cadastro.
+- Sem sessão, abra a rota: a tela deve mostrar e-mail, senha e botão **Entrar**; não há auto cadastro público.
 - Envie os campos vazios: o navegador deve impedir o envio por serem obrigatórios.
 - Use uma senha incorreta: deve aparecer mensagem genérica de falha, sem revelar se o e-mail existe.
 - Entre com conta ativa: deve abrir `/inicio`.
 - Entre com conta inativa ou sem perfil: deve voltar a apresentar erro de acesso pendente e encerrar a sessão.
-- Clique em **Solicite seu cadastro**: deve abrir `/cadastro`.
-
-### 2. Cadastro - `/cadastro`
-
-- Preencha nome, e-mail, senha com pelo menos 10 caracteres e confirmação igual; envie uma única vez.
-- Senhas diferentes devem mostrar erro e não criar usuário.
-- Com confirmação de e-mail desligada, deve aparecer solicitação registrada e pendente de aprovação; a sessão criada é encerrada.
-- Com confirmação ligada, deve solicitar confirmação por e-mail e informar que a aprovação do administrador ainda é necessária.
-- Supabase → Authentication → Users deve mostrar o novo usuário e `profiles` deve conter o mesmo UUID, papel `seller`, `active = false`, `base_id = null`.
-- Repita o cadastro com e-mail existente: deve aparecer uma mensagem genérica, sem criar perfil duplicado.
-- Como admin, abra **Configuração → Usuários**, escolha a base, salve a base e só então ative o vendedor. A pessoa deve conseguir entrar após essa liberação.
-
-### 3. Início - `/inicio`
+### 2. Início - `/inicio`
 
 - Como admin, verifique os indicadores, totais e listas recentes; sem dados o estado vazio deve ser legível.
 - Depois de criar uma cotação, atualize a página: o novo registro deve aparecer nas contagens/listas aplicáveis.
 - Como vendedor, os dados exibidos devem pertencer ao próprio perfil.
 
-### 4. Negociações - `/negociacoes`
+### 3. Negociações - `/negociacoes`
 
 - A tabela deve listar cliente, veículo, base/etapa e permitir abrir uma negociação.
 - A conta nova deve iniciar sem registros e mostrar estado vazio, sem erro de carregamento.
 - Vendedor não deve ver registros de outro vendedor; admin pode acompanhar todos.
 - Abra **Nova negociação** e confirme que os campos obrigatórios são indicados e que a UF determina a regional usada no cálculo.
 
-### 5. Nova negociação - `/negociacoes/nova`
+### 4. Nova negociação - `/negociacoes/nova`
 
 - Valide os campos reutilizáveis: cliente (nome, telefone e e-mail), placa, tipo, marca/modelo/ano, valor FIPE, UF e base.
 - Placa deve ser normalizada para maiúsculas e aceitar padrão antigo ou Mercosul; nome/e-mail/telefone devem manter seus formatos.
@@ -65,36 +52,36 @@ Este roteiro cobre o fluxo de acesso, as páginas do sistema, os controles reuti
 - Clique em **Copiar**: o link é copiado e uma confirmação aparece. **Abrir proposta** abre a página pública sem exigir sessão.
 - Clique em gerar duas vezes rapidamente ou recarregue após uma repetição com a mesma chave: não deve duplicar a cotação.
 
-### 6. Cotações - `/cotacoes`
+### 5. Cotações - `/cotacoes`
 
 - A lista deve mostrar número, cliente, veículo, status, validade e proposta associada.
 - Abra uma proposta já salva e compare os valores ao snapshot emitido.
 - Edite a tabela de preços (apenas no conjunto de teste) e confirme que a proposta existente conserva os valores originalmente gravados.
 - Link expirado ou token inexistente deve mostrar aviso de indisponibilidade sem revelar dados privados.
 
-### 7. Funil - `/pipeline`
+### 6. Funil - `/pipeline`
 
 - Encontre a negociação recém-criada e avance pelas etapas disponíveis: novo lead → cotação → em negociação → venda ou perdida.
 - Cada mudança deve salvar imediatamente e continuar após atualizar a página.
 - Vendedor só pode mudar as próprias negociações; admin pode acompanhar o conjunto permitido.
 - Teste os estados vazios e de carregamento.
 
-### 8. Configuração - `/configuracao`
+### 7. Configuração - `/configuracao`
 
 - Como vendedor, acessar a rota ou tentar abrir o menu deve ser bloqueado/redirecionado.
 - Como admin, confirme que as tabelas, bases e parâmetros carregam. Faça uma alteração reversível de teste, salve e confirme a persistência.
 - Recarregue e confira que valores existentes não foram apagados por campos não alterados.
 
-### 9. Usuários - `/configuracao/usuarios`
+### 8. Usuários - `/configuracao/usuarios`
 
 - Como admin, crie um vendedor, confira o perfil ativo e base atribuída.
 - Crie um admin de teste apenas em ambiente controlado; confirme o perfil e o acesso administrativo.
-- Um cadastro público novo aparece pendente. Selecione uma base e clique **Salvar base**; ative depois e confirme login.
+- As contas ativas aparecem na lista. O admin pode criar acesso, definir perfil/base e ativar vendedor nesta tela.
 - Tente ativar um vendedor sem base: deve ser bloqueado com instrução para atribuir a base primeiro.
 - Desative um vendedor: a próxima navegação autenticada deve perder o acesso.
 - Como vendedor, a rota e a API `/api/admin/users` devem responder como não autorizadas.
 
-### 10. Proposta pública - `/proposta/[token]`
+### 9. Proposta pública - `/proposta/[token]`
 
 - Abra o link criado em janela anônima: deve exibir proposta, dados do veículo, plano, mensalidade, adesão, participação, serviços, validade e número.
 - Não deve haver menu interno nem informações de outros clientes.
