@@ -22,10 +22,16 @@ export default function LoginForm() {
       return;
     }
     setLoading(true);
-    const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    const { data, error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setLoading(false);
     if (authError) {
       setError('Não foi possível entrar. Confira seu e-mail e senha ou solicite acesso à administração.');
+      return;
+    }
+    const { data: profile } = await supabase.from('profiles').select('active').eq('id', data.user.id).maybeSingle();
+    if (!profile?.active) {
+      await supabase.auth.signOut();
+      setError('Seu cadastro ainda aguarda aprovação. Um administrador precisa atribuir sua base e liberar o acesso.');
       return;
     }
     router.replace('/inicio');
