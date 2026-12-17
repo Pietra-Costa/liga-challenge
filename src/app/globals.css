@@ -329,3 +329,71 @@ a.button:hover { transform: translateY(-1px); }
 .sync-indicator { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:.78rem; white-space:nowrap; }
 .sync-indicator i { width:7px; height:7px; border-radius:50%; background:var(--success); box-shadow:0 0 0 3px color-mix(in srgb,var(--success) 14%,transparent); }
 @media(max-width:760px) { .register-card { min-height:0; } .register-art { min-height:245px; } .register-steps { bottom:17px; left:22px; right:22px; } .register-art .login-art-copy { padding-bottom:50px; } .sync-indicator { font-size:.68rem; } }
+
+/* Higher contrast controls and a clearer public proposal in dark mode. */
+:root[data-theme='dark'] .button-primary { background:#b9dfc5; color:#10291d; }
+:root[data-theme='dark'] .button-primary:hover:not(:disabled) { background:#d0ead7; box-shadow:0 7px 20px #0006; }
+:root[data-theme='dark'] .button-secondary { background:#f0c29f; color:#302015; }
+:root[data-theme='dark'] .button-outline { border-color:#8fc4a0; color:#d5efdc; background:#1b2b22; }
+:root[data-theme='dark'] .button-outline:hover:not(:disabled) { background:#2b4434; }
+:root[data-theme='dark'] .button-ghost { color:#d5efdc; }
+:root[data-theme='dark'] .button-danger { background:#e8958a; color:#311311; }
+:root[data-theme='dark'] .field { color:#dce9df; }
+:root[data-theme='dark'] .eyebrow { color:#efa978; }
+:root[data-theme='dark'] .table-link,:root[data-theme='dark'] .text-button,:root[data-theme='dark'] .auth-switch a,:root[data-theme='dark'] details summary { color:#a8d9b6; }
+:root[data-theme='dark'] .pill { background:#294333; color:#d4ead9; }
+:root[data-theme='dark'] .pill-danger { background:#542c29; color:#ffc4bb; }
+:root[data-theme='dark'] .step-indicator { background:#294333; color:#d4ead9; }
+:root[data-theme='dark'] .plan-card.selected { border-color:#92cda2; box-shadow:0 0 0 3px #92cda233; }
+:root[data-theme='dark'] .badge-default { background:#35443a; color:#edf3ee; }
+:root[data-theme='dark'] .badge-success { background:#234632; color:#c3e8ce; }
+:root[data-theme='dark'] .badge-warning { background:#4b3a1d; color:#ffe0a1; }
+:root[data-theme='dark'] .badge-danger { background:#542c29; color:#ffc4bb; }
+:root[data-theme='dark'] .badge-info { background:#263e49; color:#c0e0ed; }
+:root[data-theme='dark'] .badge-brand { background:#203a2b; color:#b9dfc5; }
+:root[data-theme='dark'] .notice-error { background:#482725; color:#ffd0c9; }
+:root[data-theme='dark'] .form-error { color:#ffaaa0; }
+:root[data-theme='dark'] .proposal-page { background:#111814; }
+:root[data-theme='dark'] .proposal-hero { background:#071d16; color:#f5f4ed; }
+:root[data-theme='dark'] .proposal-hero > p { color:#f0b58f; }
+:root[data-theme='dark'] .proposal-plan { color:#f3f5ef; background:linear-gradient(145deg,#173b2b,#0d281d 72%); border:1px solid #50775e; }
+:root[data-theme='dark'] .proposal-plan h2,:root[data-theme='dark'] .proposal-plan .plan-price { color:#f7f7f0; }
+:root[data-theme='dark'] .proposal-plan .plan-price small,:root[data-theme='dark'] .proposal-plan .proposal-price-label,:root[data-theme='dark'] .proposal-plan .summary-line { color:#d2dfd5; }
+:root[data-theme='dark'] .proposal-plan-label { color:#f0b58f; }
+:root[data-theme='dark'] .proposal-services-card .proposal-services,:root[data-theme='dark'] .proposal-services-card .selected-addons { color:#dbe7dd; }
+:root[data-theme='dark'] .proposal-footer { border-color:#35443a; }
+
+/* Proposal layout: a stronger heading, readable summary cards, and a clear price focal point. */
+.proposal-body { width:min(100% - 40px,1120px); margin:0 auto; padding:42px 0 56px; }
+.proposal-hero { padding-top:clamp(34px,5vw,60px); padding-bottom:clamp(30px,4vw,46px); }
+.proposal-hero > p { position:relative; z-index:1; margin-top:22px; font-size:.78rem; }
+.proposal-number { margin-top:7px; font-weight:600; }
+.proposal-body > .page-heading { align-items:center; gap:24px; margin-bottom:25px; }
+.proposal-body > .page-heading h1 { margin-top:7px; }
+.proposal-body > .page-heading > div > p:last-child { margin-top:8px; }
+.proposal-actions { align-items:center; }
+.customer-vehicle-grid { gap:18px; margin:22px 0; }
+.customer-vehicle-grid > .card { min-width:0; padding:clamp(22px,3vw,32px); }
+.customer-vehicle-grid h2 { margin:9px 0 11px; }
+.customer-vehicle-grid .summary-line { margin-top:14px; padding-top:15px; border-top:1px solid var(--border); border-bottom:0; }
+.proposal-plan-grid { margin:22px 0; }
+.proposal-plan { position:relative; overflow:hidden; min-width:0; margin:0; padding:clamp(25px,4vw,42px); border:1px solid #ffffff1c; box-shadow:0 16px 38px #071d1626; }
+.proposal-plan::after { content:''; position:absolute; right:-60px; top:-100px; width:240px; height:240px; border:1px solid #ffffff20; border-radius:50%; box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff06; pointer-events:none; }
+.proposal-plan > * { position:relative; z-index:1; }
+.proposal-plan-label { margin-bottom:8px; }
+.proposal-plan h2 { margin-top:4px; }
+.proposal-plan .proposal-price-label { margin:25px 0 2px; color:#d6e0d9; font-size:.9rem; }
+.proposal-plan .plan-price { margin:0 0 19px; font-size:clamp(2.7rem,7vw,4.5rem); letter-spacing:-.055em; }
+.proposal-plan .summary-line { border-color:#ffffff26; color:#e1eae3; }
+.proposal-plan .summary-line strong { color:#fff; }
+.proposal-services-card { margin-top:18px; padding:clamp(22px,3vw,32px); }
+.proposal-services-card .section-heading { margin-bottom:18px; }
+.proposal-services { gap:12px 32px; color:var(--ink); line-height:1.55; }
+.proposal-services li { padding:10px 12px; border:1px solid var(--border); border-radius:11px; background:var(--surface-soft); }
+.proposal-services li::before { content:'✓'; display:inline-grid; place-items:center; width:20px; height:20px; margin-right:9px; border-radius:50%; background:var(--forest-50); color:var(--forest-700); font-size:.72rem; font-weight:800; }
+.proposal-footer { display:grid; gap:10px; margin-top:30px; line-height:1.65; }
+.proposal-footer > span { color:var(--ink); font-weight:700; }
+.outside-proposal { padding:clamp(22px,4vw,34px); }
+.outside-proposal h2 { max-width:720px; line-height:1.3; }
+@media(max-width:760px) { .proposal-body { width:min(100% - 30px,1120px); padding:28px 0 40px; } .proposal-body > .page-heading { align-items:flex-start; } .proposal-actions { width:100%; } .proposal-actions .button { flex:1; } .proposal-hero img { width:155px; } .proposal-plan .plan-price { font-size:3rem; } }
+@media(max-width:420px) { .proposal-actions { display:grid; grid-template-columns:1fr; } .proposal-actions .button { width:100%; } }
