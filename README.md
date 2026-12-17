@@ -46,6 +46,15 @@ Aplicação web para registrar negociações de proteção veicular, calcular va
 
 Os administradores podem criar contas de administrador e vendedor pela tela **Configuração → Usuários e permissões**. O vendedor fica associado a uma base.
 
+### Contas de teste
+
+No ambiente de teste, use as contas:
+
+- Vendedor: `zelo.vendedor.teste@example.com`
+- Administrador: `zelo.admin.teste@example.com`
+
+As senhas são compartilhadas separadamente por um canal privado e não devem ser armazenadas neste repositório.
+
 ## Comandos
 
 ```bash
