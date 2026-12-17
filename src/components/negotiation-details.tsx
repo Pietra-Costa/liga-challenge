@@ -11,7 +11,7 @@ type Snapshot = {
   participation?: { valueCentavos: number }|null; validUntil?: string|null; reasonMessage?: string;
 };
 type Quote = { id: string; quote_number: string|null; status: string; created_at: string; public_token: string; snapshot: Snapshot };
-type Negotiation = { id: string; stage: string; base_id: string; uf: string; created_at: string; updated_at: string; customers: { name?: string; phone?: string; email?: string }|null; vehicles: { data?: { plate?: string; brand?: string; model?: string; modelYear?: number|null; fipeValueCentavos?: number } }|null; quotes: Quote[] };
+type Negotiation = { id: string; stage: string; base_id: string; uf: string; created_at: string; updated_at: string; customers: { name?: string; phone?: string; email?: string }|null; vehicles: { data?: { plate?: string; brand?: string; model?: string; modelYear?: number|null; circulationUf?: string; fipeValueCentavos?: number } }|null; quotes: Quote[] };
 
 const stages: Record<string, string> = { novo_lead: 'Novo lead', cotacao: 'Cotação', em_negociacao: 'Em negociação', venda: 'Venda', perdida: 'Perdida' };
 const money = (value?: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format((value ?? 0) / 100);
