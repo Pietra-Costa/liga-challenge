@@ -7,7 +7,7 @@ Este roteiro cobre o fluxo de acesso, as páginas do sistema, os controles reuti
 1. Confirme que `.env.local` contém a URL e a chave pública do Supabase e a chave secreta apenas no servidor. O arquivo deve continuar ignorado pelo Git.
 2. Inicie a aplicação com `npm run dev` e abra `http://localhost:3000`.
 3. Para o cadastro público, aplique a migration `supabase/migrations/202612170001_registration_requests.sql` no SQL Editor do projeto Supabase. Ela cria cada novo perfil com `role = seller`, `active = false` e `base_id = null`; a conta não ganha acesso até um administrador atribuir uma base e ativá-la.
-4. Em Supabase → Authentication → Settings, confirme que inscrições estão habilitadas e veja se a confirmação por e-mail está ligada. O texto final do cadastro depende dessa opção.
+4. Em Supabase → Authentication → Settings, confirme que inscrições estão habilitadas e veja se a confirmação por e-mail está ligada. Em URL Configuration, permita o redirecionamento `http://localhost:3000/**` para o teste local. O texto final do cadastro depende da confirmação por e-mail.
 5. Prepare uma conta de administrador. Em Authentication → Users, crie um usuário e copie seu UUID. No SQL Editor, associe o perfil:
 
    ```sql

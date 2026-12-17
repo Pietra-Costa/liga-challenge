@@ -32,7 +32,10 @@ export default function RegisterForm() {
     const { data, error: signupError } = await supabase.auth.signUp({
       email: email.trim(),
       password,
-      options: { data: { name: name.trim() } },
+      options: {
+        data: { name: name.trim() },
+        emailRedirectTo: process.env.NEXT_PUBLIC_APP_URL ? `${process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, '')}/login` : undefined,
+      },
     });
     setLoading(false);
     if (signupError) {
