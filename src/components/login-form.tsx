@@ -22,26 +22,32 @@ export default function LoginForm() {
       return;
     }
     setLoading(true);
-    const { data, error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    setLoading(false);
-    if (authError) {
-      setError('Não foi possível entrar. Confira seu e-mail e senha ou solicite acesso à administração.');
-      return;
+    try {
+      const { data, error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (authError) {
+        setError('Não foi possível entrar. Confira seu e-mail e senha ou solicite acesso à administração.');
+        return;
+      }
+      const { data: profile, error: profileError } = await supabase.from('profiles').select('active').eq('id', data.user.id).maybeSingle();
+      if (profileError) throw profileError;
+      if (!profile?.active) {
+        await supabase.auth.signOut();
+        setError('Seu cadastro ainda aguarda aprovação. Um administrador precisa atribuir sua base e liberar o acesso.');
+        return;
+      }
+      router.replace('/inicio');
+      router.refresh();
+    } catch {
+      setError('Não foi possível conectar ao Supabase. Confira se NEXT_PUBLIC_SUPABASE_URL é a URL ativa do projeto e reinicie o servidor após alterar o .env.local.');
+    } finally {
+      setLoading(false);
     }
-    const { data: profile } = await supabase.from('profiles').select('active').eq('id', data.user.id).maybeSingle();
-    if (!profile?.active) {
-      await supabase.auth.signOut();
-      setError('Seu cadastro ainda aguarda aprovação. Um administrador precisa atribuir sua base e liberar o acesso.');
-      return;
-    }
-    router.replace('/inicio');
-    router.refresh();
   }
 
   return <form className="stack" onSubmit={submit}>
     <Input id="email" name="email" label="E-mail" type="email" autoComplete="username" required value={email} onChange={setEmail} />
     <Input id="password" name="password" label="Senha" type="password" autoComplete="current-password" required value={password} onChange={setPassword} />
     {error && <p className="form-error" role="alert">{error}</p>}
-    <Button fullWidth loading={loading} type="submit">Entrar</Button>
+    <Button className="login-submit" loadingLabel="Verificando acesso" fullWidth loading={loading} type="submit">Entrar</Button>
   </form>;
 }

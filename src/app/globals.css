@@ -304,3 +304,28 @@ a.button:hover { transform: translateY(-1px); }
 :root[data-theme='dark'] .notice-warn,:root[data-theme='dark'] .pill-warn { background:#493a20; color:#f5d998; }
 :root[data-theme='dark'] .success-mark { background:#294936; color:#b5e2c2; }
 @media(max-width:760px) { .login-card { grid-template-columns:1fr; min-height:auto; padding:8px; } .login-form-panel { padding:clamp(24px,7vw,42px); } .login-logo { margin-bottom:27px; } .login-art { min-height:230px; padding:25px; } .login-art-copy { max-width:280px; } .login-art h2 { font-size:1.55rem; } .login-sun { top:32%; left:58%; width:68px; } .login-hill { height:52%; } }
+.login-art { background: radial-gradient(ellipse at 83% 75%,#28684d 0,transparent 42%),linear-gradient(145deg,#071d16,#123b2d 58%,#1b513d); }
+.login-art::before { content:''; position:absolute; z-index:-1; inset:auto -18% -38% 20%; height:66%; border:1px solid #ffffff1c; border-radius:50%; box-shadow:0 -24px 0 #ffffff0a,0 -48px 0 #ffffff08,0 -72px 0 #ffffff06; transform:rotate(-16deg); }
+.login-art-symbol { position:absolute; width:72%; right:-8%; bottom:-12%; opacity:.2; transform:rotate(-8deg); }
+.login-art-pattern,.login-sun,.login-hill,.login-road { display:none; }
+.login-art-copy { text-shadow:none; }
+.login-art-kicker { color:#f0b58f; }
+.login-art h2 { color:#fffaf3; }
+.login-art p { color:#d7e4da; }
+.register-card { min-height:680px; }
+.register-form-panel { justify-content:center; }
+.register-form-panel > .muted { margin-bottom:20px; }
+.register-form-panel .stack { gap:14px; }
+.register-form-panel .auth-switch { margin-top:17px; }
+.register-art { min-height:650px; }
+.register-steps { position:absolute; z-index:2; right:clamp(24px,4vw,46px); bottom:34px; left:clamp(24px,4vw,46px); display:flex; align-items:center; gap:10px; color:#ffffffa8; font-size:.68rem; letter-spacing:.06em; }
+.register-steps b { display:block; margin-top:4px; color:#fff; font-size:.78rem; letter-spacing:0; }
+.register-steps i { flex:1; height:1px; background:#ffffff45; }
+.login-submit { min-height:50px; gap:11px; box-shadow:0 8px 20px #0b2a202b; }
+.login-submit .button-spinner { width:20px; height:20px; gap:3px; border:0; border-radius:0; }
+.login-submit .button-spinner i { width:4px; height:7px; border-radius:8px; background:currentColor; animation:loader-wave .65s ease-in-out infinite alternate; }
+.login-submit .button-spinner i:nth-child(2) { height:14px; animation-delay:.12s; }
+.login-submit .button-spinner i:nth-child(3) { animation-delay:.24s; }
+.sync-indicator { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:.78rem; white-space:nowrap; }
+.sync-indicator i { width:7px; height:7px; border-radius:50%; background:var(--success); box-shadow:0 0 0 3px color-mix(in srgb,var(--success) 14%,transparent); }
+@media(max-width:760px) { .register-card { min-height:0; } .register-art { min-height:245px; } .register-steps { bottom:17px; left:22px; right:22px; } .register-art .login-art-copy { padding-bottom:50px; } .sync-indicator { font-size:.68rem; } }
