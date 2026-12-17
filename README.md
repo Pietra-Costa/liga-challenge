@@ -79,3 +79,6 @@ Foram integrados logotipos SVG, favicon, ícone de app, tokens de cor e pattern 
 ## Publicação
 
 Configure as variáveis no ambiente do hosting e no Supabase antes do deploy. Após deploy, importe o catálogo no banco de produção, crie usuários de teste pelos perfis e confira login, acesso anônimo à proposta, políticas RLS e FIPE. O repositório e o projeto de hosting ainda precisam de remote/contas próprios antes da publicação.
+# Teste manual
+
+O roteiro completo de cadastro, páginas, componentes e casos numéricos está em [docs/TESTE-MANUAL.md](docs/TESTE-MANUAL.md). Para habilitar o cadastro público, aplique também a migration `supabase/migrations/202612170001_registration_requests.sql` no projeto Supabase.
