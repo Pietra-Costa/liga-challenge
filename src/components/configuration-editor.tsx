@@ -1,4 +1,6 @@
-'use client';
+﻿'use client';
+
+import Loader from '@/components/ui/loader';
 
 import { useEffect, useState } from 'react';
 
@@ -37,7 +39,7 @@ export default function ConfigurationEditor() {
     <section className="card card-pad settings-editor"><div className="section-heading"><div><h2>{sections.find(([id])=>id===section)?.[1]}</h2><p>Edite os registros operacionais. As alterações valem para novas cotações.</p></div><button className="button button-outline button-small" onClick={()=>void load()}>Recarregar</button></div>
       {!persisted&&<p className="notice notice-warn">O catálogo ainda não foi importado no banco. Execute <code>npm run seed</code> depois de configurar o Supabase.</p>}
       {message&&<p className={message.includes('não')||message.includes('Não')||message.includes('inválido')?'notice notice-error':'notice'} role="status">{message}</p>}
-      {loading?<p>Carregando…</p>:<div className="settings-workspace"><div className="settings-records"><button className="button button-primary button-small" disabled={!persisted} onClick={createRow}>+ Novo registro</button>{rows.map((row)=><button key={String(row.id)} className={`record-button${String(row.id)===selectedId?' record-selected':''}`} onClick={()=>editRow(row)}><strong>{String(row.nome??row.name??row.id)}</strong><small>{String(row.id)}</small></button>)}</div>
+      {loading?<Loader label="Carregando seus dados" compact/>:<div className="settings-workspace"><div className="settings-records"><button className="button button-primary button-small" disabled={!persisted} onClick={createRow}>+ Novo registro</button>{rows.map((row)=><button key={String(row.id)} className={`record-button${String(row.id)===selectedId?' record-selected':''}`} onClick={()=>editRow(row)}><strong>{String(row.nome??row.name??row.id)}</strong><small>{String(row.id)}</small></button>)}</div>
         <div className="settings-form">{selectedId?<><div className="section-heading"><div><h3>{isNew?'Novo registro':selectedId}</h3><p>O identificador informado deve permanecer igual ao da seção.</p></div>{!isNew&&<button className="button button-danger button-small" disabled={saving||!persisted} onClick={()=>void remove()}>Remover</button>}</div><label className="field"><span>Dados do registro (JSON)</span><textarea className="json-editor" spellCheck={false} value={json} onChange={(event)=>setJson(event.target.value)} disabled={!persisted}/></label><div className="form-actions"><button className="button button-primary" disabled={saving||!persisted} onClick={()=>void save()}>{saving?'Salvando…':'Salvar alterações'}</button><span className="muted">Validação relacional ocorre antes de salvar.</span></div></>:<div className="empty-panel"><h3>Selecione um registro</h3><p>Use a lista para editar os dados ou crie um novo registro. A lista de veículos permanece importada.</p></div>}</div>
       </div>}
     </section>

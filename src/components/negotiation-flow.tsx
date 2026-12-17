@@ -4,6 +4,7 @@ import { useMemo, useRef, useState, type FormEvent } from 'react';
 import type { QuoteInput, QuoteResult } from '@/domain/quote-engine/types';
 import type { CustomerValues, VehicleValues } from '@/server/shared-types';
 import FipeLookup from './fipe-lookup';
+import PhoneInput from './forms/phone-input';
 
 type BaseOption = { id: string; name: string; regionalIds: string[] };
 type CreateResponse = { negotiationId: string; quoteNumber: string; publicUrl: string; snapshot: unknown };
@@ -109,7 +110,7 @@ export default function NegotiationFlow({ bases, defaultBaseId, canChooseBase }:
       <div className="section-heading"><div><h2>1. Cliente</h2><p>Quem receberá a proposta?</p></div><span className="step-indicator">ETAPA 1</span></div>
       <div className="form-grid">
         <label className="field"><span>Nome completo</span><input required maxLength={120} autoComplete="name" value={customer.name} onChange={(event) => setCustomer({ ...customer, name: event.target.value })} /></label>
-        <label className="field"><span>Celular</span><input required type="tel" autoComplete="tel" placeholder="(11) 99999-9999" value={customer.phone} onChange={(event) => setCustomer({ ...customer, phone: event.target.value })} /></label>
+        <PhoneInput id="customer-phone" name="phone" label="Celular" required value={customer.phone} onChange={(phone) => setCustomer({ ...customer, phone })} />
         <label className="field field-wide"><span>E-mail</span><input required type="email" autoComplete="email" value={customer.email} onChange={(event) => setCustomer({ ...customer, email: event.target.value })} /></label>
       </div>
     </section>

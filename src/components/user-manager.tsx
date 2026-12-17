@@ -1,4 +1,6 @@
-'use client';
+﻿'use client';
+
+import Loader from '@/components/ui/loader';
 
 import { useEffect, useState, type FormEvent } from 'react';
 
@@ -104,7 +106,7 @@ export default function UserManager({ bases }: { bases: Base[] }) {
 
     <section className="card card-pad">
       <div className="section-heading"><div><h2>Usuários e solicitações</h2><p>Cadastros públicos começam pendentes e precisam de base antes da ativação.</p></div><button className="button button-outline button-small" onClick={() => void load()}>Atualizar lista</button></div>
-      {loading ? <p>Carregando…</p> : <div className="table-wrap"><table><thead><tr><th>Usuário</th><th>Perfil</th><th>Base / ação</th><th>Status</th><th>Acesso</th></tr></thead><tbody>
+      {loading?<Loader label="Carregando seus dados" compact/> : <div className="table-wrap"><table><thead><tr><th>Usuário</th><th>Perfil</th><th>Base / ação</th><th>Status</th><th>Acesso</th></tr></thead><tbody>
         {users.map((user) => <tr key={user.id}>
           <td><strong>{user.name}</strong><br /><small className="muted">{user.email}</small></td>
           <td>{user.role === 'admin' ? 'Administrador' : 'Vendedor'}</td>
