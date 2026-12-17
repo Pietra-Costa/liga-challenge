@@ -8,6 +8,8 @@
 
 O sistema não possui cadastro público. Vendedores usam apenas os dados da própria carteira; administradores também veem configuração e usuários.
 
+Depois do login, abra **Como cotar** no menu lateral ou acesse `/manual` para ver o guia interativo dentro do sistema.
+
 ### Contas de teste
 
 No ambiente de teste, use o e-mail correspondente ao perfil:

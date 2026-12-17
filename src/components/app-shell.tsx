@@ -9,6 +9,7 @@ import { useTheme } from '@/components/theme-provider';
 
 const items = [
   { href: '/inicio', label: 'Início', icon: '⌂' },
+  { href: '/manual', label: 'Como cotar', icon: '?' },
   { href: '/negociacoes', label: 'Negociações', icon: '↗' },
   { href: '/cotacoes', label: 'Cotações', icon: '▤' },
   { href: '/pipeline', label: 'Funil', icon: '◫' },
