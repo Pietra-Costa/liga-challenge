@@ -60,9 +60,10 @@ export default function UserManager({ bases }: { bases: Base[] }) {
 
   async function update(user: User, changes: Partial<Pick<User, 'base_id' | 'active' | 'role'>>) {
     setError(''); setSuccess('');
+    const next = { ...user, ...changes };
     const response = await fetch('/api/admin/users', {
       method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: user.id, role: user.role, baseId: user.base_id, active: user.active, ...changes }),
+      body: JSON.stringify({ id: user.id, role: next.role, baseId: next.base_id, active: next.active }),
     });
     const payload = await response.json();
     if (!response.ok) { setError(payload.error); return false; }
