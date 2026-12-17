@@ -9,14 +9,14 @@ type Section=(typeof sections)[number][0];
 type Catalog=Record<string,Array<Record<string,unknown>>>&Record<string,unknown>;
 export default function ConfigurationEditor() {
   const [catalog,setCatalog]=useState<Catalog|null>(null); const [version,setVersion]=useState<string|null>(null); const [persisted,setPersisted]=useState(false); const [section,setSection]=useState<Section>('regionais'); const [selectedId,setSelectedId]=useState(''); const [json,setJson]=useState(''); const [loading,setLoading]=useState(true); const [saving,setSaving]=useState(false); const [message,setMessage]=useState(''); const [isNew,setIsNew]=useState(false);
-  async function load() {
-    setLoading(true);setMessage('');
+  async function load(silent=false) {
+    if(!silent){setLoading(true);setMessage('');}
     try { const response=await fetch('/api/configuration');const payload=await response.json();if(!response.ok)throw new Error(payload.error);setCatalog(payload.catalog);setVersion(payload.version);setPersisted(payload.persisted); }
     catch(reason){setMessage(reason instanceof Error?reason.message:'Não foi possível carregar as configurações.');}
-    finally{setLoading(false);}
+    finally{if(!silent)setLoading(false);}
   }
   // eslint-disable-next-line react-hooks/set-state-in-effect -- Load remote configuration on mount.
-  useEffect(()=>{void load();const refresh=()=>{if(document.visibilityState==='visible')void load();};const timer=window.setInterval(refresh,30_000);window.addEventListener('focus',refresh);return()=>{window.clearInterval(timer);window.removeEventListener('focus',refresh);};},[]);
+  useEffect(()=>{void load();const refresh=()=>{if(document.visibilityState==='visible')void load(true);};const timer=window.setInterval(refresh,30_000);window.addEventListener('focus',refresh);return()=>{window.clearInterval(timer);window.removeEventListener('focus',refresh);};},[]);
   const rows=(catalog?.[section] as Array<Record<string,unknown>>|undefined)??[];
   function editRow(row:Record<string,unknown>) {setSelectedId(String(row.id));setJson(JSON.stringify(row,null,2));setIsNew(false);setMessage('');}
   function createRow() {const id=window.prompt('Novo identificador estável (sem espaços):');if(!id)return;setSelectedId(id.trim());setJson(JSON.stringify({id:id.trim(),nome:''},null,2));setIsNew(true);setMessage('Complete todos os campos exigidos antes de salvar.');}

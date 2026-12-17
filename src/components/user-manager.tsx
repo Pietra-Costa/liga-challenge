@@ -20,8 +20,8 @@ export default function UserManager({ bases }: { bases: Base[] }) {
   const [role, setRole] = useState<'admin' | 'seller'>('seller');
   const [baseId, setBaseId] = useState(bases[0]?.id ?? '');
 
-  async function load() {
-    setLoading(true);
+  async function load(silent = false) {
+    if (!silent) setLoading(true);
     try {
       const response = await fetch('/api/admin/users');
       const payload = await response.json();
@@ -31,13 +31,14 @@ export default function UserManager({ bases }: { bases: Base[] }) {
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Falha ao carregar usuários.');
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Trigger the initial list request after mount.
     void load();
-    const refresh = () => { if (document.visibilityState === 'visible') void load(); };
+    const refresh = () => { if (document.visibilityState === 'visible') void load(true); };
     const timer = window.setInterval(refresh, 30_000);
     window.addEventListener('focus', refresh);
     return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh); };
