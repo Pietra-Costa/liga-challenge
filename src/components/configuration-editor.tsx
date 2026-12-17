@@ -16,7 +16,7 @@ export default function ConfigurationEditor() {
     finally{setLoading(false);}
   }
   // eslint-disable-next-line react-hooks/set-state-in-effect -- Load remote configuration on mount.
-  useEffect(()=>{void load();},[]);
+  useEffect(()=>{void load();const refresh=()=>{if(document.visibilityState==='visible')void load();};const timer=window.setInterval(refresh,30_000);window.addEventListener('focus',refresh);return()=>{window.clearInterval(timer);window.removeEventListener('focus',refresh);};},[]);
   const rows=(catalog?.[section] as Array<Record<string,unknown>>|undefined)??[];
   function editRow(row:Record<string,unknown>) {setSelectedId(String(row.id));setJson(JSON.stringify(row,null,2));setIsNew(false);setMessage('');}
   function createRow() {const id=window.prompt('Novo identificador estável (sem espaços):');if(!id)return;setSelectedId(id.trim());setJson(JSON.stringify({id:id.trim(),nome:''},null,2));setIsNew(true);setMessage('Complete todos os campos exigidos antes de salvar.');}
@@ -36,7 +36,7 @@ export default function ConfigurationEditor() {
     finally{setSaving(false);}
   }
   return <div className="settings-layout"><aside className="card settings-nav"><p className="eyebrow">CATÁLOGO OPERACIONAL</p>{sections.map(([id,label])=><button key={id} className={`settings-tab${section===id?' settings-tab-active':''}`} onClick={()=>{setSection(id);setSelectedId('');setJson('');setIsNew(false);setMessage('');}}>{label}<span>{((catalog?.[id] as unknown[])??[]).length}</span></button>)}<a className="settings-tab" href="/configuracao/usuarios">Usuários e permissões →</a></aside>
-    <section className="card card-pad settings-editor"><div className="section-heading"><div><h2>{sections.find(([id])=>id===section)?.[1]}</h2><p>Edite os registros operacionais. As alterações valem para novas cotações.</p></div><button className="button button-outline button-small" onClick={()=>void load()}>Recarregar</button></div>
+    <section className="card card-pad settings-editor"><div className="section-heading"><div><h2>{sections.find(([id])=>id===section)?.[1]}</h2><p>Edite os registros operacionais. As alterações valem para novas cotações.</p></div><span className="sync-indicator"><i/> Atualização automática</span></div>
       {!persisted&&<p className="notice notice-warn">O catálogo ainda não foi importado no banco. Execute <code>npm run seed</code> depois de configurar o Supabase.</p>}
       {message&&<p className={message.includes('não')||message.includes('Não')||message.includes('inválido')?'notice notice-error':'notice'} role="status">{message}</p>}
       {loading?<Loader label="Carregando seus dados" compact/>:<div className="settings-workspace"><div className="settings-records"><button className="button button-primary button-small" disabled={!persisted} onClick={createRow}>+ Novo registro</button>{rows.map((row)=><button key={String(row.id)} className={`record-button${String(row.id)===selectedId?' record-selected':''}`} onClick={()=>editRow(row)}><strong>{String(row.nome??row.name??row.id)}</strong><small>{String(row.id)}</small></button>)}</div>
