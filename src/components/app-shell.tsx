@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import type { AppProfile } from '@/server/auth';
 import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
+import { useTheme } from '@/components/theme-provider';
 
 const items = [
   { href: '/inicio', label: 'Início', icon: '⌂' },
@@ -18,6 +19,7 @@ export default function AppShell({ profile, children }: { profile: AppProfile; c
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { theme, toggle } = useTheme();
   async function logout() {
     const supabase = createSupabaseBrowserClient();
     await supabase?.auth.signOut();
@@ -30,7 +32,7 @@ export default function AppShell({ profile, children }: { profile: AppProfile; c
       <nav aria-label="Navegação principal" className="nav-list">
         {items.filter((item) => !item.admin || profile.role === 'admin').map((item) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} className={`nav-item${pathname.startsWith(item.href) ? ' nav-active' : ''}`} onClick={() => setMenuOpen(false)}><span aria-hidden="true">{item.icon}</span>{item.label}</Link>)}
       </nav>
-      <div className="sidebar-bottom"><div className="profile-chip"><span className="avatar">{profile.name.slice(0, 1).toUpperCase()}</span><span><strong>{profile.name}</strong><small>{profile.role === 'admin' ? 'Administrador' : 'Vendedor'}</small></span></div><button className="logout-button" onClick={logout}>Sair da conta</button></div>
+      <div className="sidebar-bottom"><button className="theme-toggle" onClick={toggle} aria-label={`Ativar tema ${theme === 'light' ? 'escuro' : 'claro'}`}><span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span>{theme === 'light' ? 'Tema escuro' : 'Tema claro'}</button><div className="profile-chip"><span className="avatar">{profile.name.slice(0, 1).toUpperCase()}</span><span><strong>{profile.name}</strong><small>{profile.role === 'admin' ? 'Administrador' : 'Vendedor'}</small></span></div><button className="logout-button" onClick={logout}>Sair da conta</button></div>
     </aside>
     <div className="app-content">
       <header className="mobile-topbar"><button className="icon-button" aria-label="Abrir menu" onClick={() => setMenuOpen((value) => !value)}>☰</button><img src="/brand/logos/logo-primary.svg" alt="Zelo" /></header>
